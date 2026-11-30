@@ -30,7 +30,7 @@ export class InputChannel extends ModelObject {
     name: string = "";
     selectedPlane: number = 0;
     stackDepth: number = 0;
-    state: InputChannelState = InputChannelState.idle;
+    state: InputChannelState = InputChannelState.unused;
     lineNumber: number | bigint = 0;
     volumetric: boolean = false;
 }
