@@ -98,6 +98,7 @@ export class PluginManifest extends ModelObject {
     sbcPermissions: ModelSet<SbcPermission> = new ModelSet<SbcPermission>();
     sbcConfigFiles: Array<string> = [];
     sbcPackageDependencies: Array<string> = [];
+    sbcMaskedUnits: Array<string> = [];
     sbcPluginDependencies: Array<string> = [];
     sbcPythonDependencies: Array<string> = [];
     rrfVersion: string | null = null;
