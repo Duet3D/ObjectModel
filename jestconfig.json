@@ -1,6 +1,6 @@
 {
   "transform": {
-    "^.+\\.(t|j)sx?$": ["@swc/jest", { "jsc": { "parser": { "syntax": "typescript" }, "target": "es2020" }, "module": { "type": "commonjs" } }]
+    "^.+\\.(t|j)sx?$": ["@swc/jest", { "jsc": { "parser": { "syntax": "typescript", "decorators": true }, "transform": { "decoratorVersion": "2023-11" }, "target": "es2020" }, "module": { "type": "commonjs" } }]
   },
   "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
   "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"]

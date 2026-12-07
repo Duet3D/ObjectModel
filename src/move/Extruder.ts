@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live, obsolete } from "../ModelObject";
 import DriverId from "./DriverId";
 import DriverState from "./DriverState";
 import Microstepping from "./Microstepping";
@@ -33,16 +33,16 @@ export class Extruder extends ModelObject {
     percentCurrent: number = 100;
     percentStstCurrent: number | null = null;
     phaseStep: boolean | null = null;
-    position: number = 0;
+    @live position: number = 0;
     readonly pressAdv: ExtruderPressureAdvance = new ExtruderPressureAdvance();
     /**
      * @deprecated use pressAdv.k0 instead
      */
-    pressureAdvance: number = 0;
+    @obsolete pressureAdvance: number = 0;
     printingJerk: number = 15;
-    rawPosition: number = 0;
+    @live rawPosition: number = 0;
     speed: number = 100;
-    state: DriverState = DriverState.disabled;
+    @live state: DriverState = DriverState.disabled;
     stepsPerMm: number = 420;
 }
 

@@ -1,13 +1,13 @@
-import ModelObject from "../../ModelObject";
-import type { IModelObject } from "../../ModelObject";
+import ModelObject, { live } from "../../ModelObject";
+import type { Authoritative, IModelObject } from "../../ModelObject";
 import FilamentMonitorBase, { FilamentMonitorType } from "./FilamentMonitorBase";
 import { getFilamentMonitor } from "./index";
 
 export class PulsedFilamentMonitorCalibrated extends ModelObject {
-    mmPerPulse: number = 0;
-    percentMax: number = 0;
-    percentMin: number = 0;
-    totalDistance: number = 0;
+    @live mmPerPulse: number = 0;
+    @live percentMax: number = 0;
+    @live percentMin: number = 0;
+    @live totalDistance: number = 0;
 }
 
 export class PulsedFilamentMonitorConfigured extends ModelObject {
@@ -23,11 +23,11 @@ export class PulsedFilamentMonitor extends FilamentMonitorBase {
         ModelObject.wrapModelProperty(this, "calibrated", PulsedFilamentMonitorCalibrated);
     }
 
-    calibrated: PulsedFilamentMonitorCalibrated | null = new PulsedFilamentMonitorCalibrated();
+    @live calibrated: PulsedFilamentMonitorCalibrated | null = null;
     readonly configured: PulsedFilamentMonitorConfigured = new PulsedFilamentMonitorConfigured();
-    position: number = 0;
+    @live position: number = 0;
 
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }

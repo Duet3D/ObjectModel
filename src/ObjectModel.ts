@@ -1,6 +1,6 @@
 import ModelCollection from "./ModelCollection";
 import ModelDictionary from "./ModelDictionary";
-import ModelObject from "./ModelObject";
+import ModelObject, { live } from "./ModelObject";
 
 import Board, { getBoard } from "./boards";
 import Directories from "./directories";
@@ -36,24 +36,24 @@ export class ObjectModel extends ModelObject {
      */
     static override readonly resetsMissingProperties: boolean = false;
 
-	readonly boards: ModelCollection<Board> = new ModelCollection(Board, getBoard);
+	@live readonly boards: ModelCollection<Board> = new ModelCollection(Board, getBoard);
 	readonly directories: Directories = new Directories();
-	readonly fans: ModelCollection<Fan | null> = new ModelCollection(Fan);
+	@live readonly fans: ModelCollection<Fan | null> = new ModelCollection(Fan);
 	readonly global: ModelDictionary<any> = new ModelDictionary(false);
-	readonly heat: Heat = new Heat();
-	readonly inputs: ModelCollection<InputChannel | null> = new ModelCollection(InputChannel);
-	readonly job: Job = new Job();
-	readonly ledStrips: ModelCollection<LedStrip> = new ModelCollection(LedStrip);
+	@live readonly heat: Heat = new Heat();
+	@live readonly inputs: ModelCollection<InputChannel | null> = new ModelCollection(InputChannel);
+	@live readonly job: Job = new Job();
+	readonly ledStrips: ModelCollection<LedStrip | null> = new ModelCollection(LedStrip);
 	readonly limits: Limits = new Limits();
 	readonly messages: ModelCollection<Message> = new ModelCollection(Message);         // must be manually cleared after updates
-	readonly move: Move = new Move();
+	@live readonly move: Move = new Move();
 	readonly network: Network = new Network();
 	readonly plugins: ModelDictionary<Plugin> = new ModelDictionary(true, Plugin);
 	sbc: SBC | null = null;
-	readonly sensors: Sensors = new Sensors();
-	readonly spindles: ModelCollection<Spindle | null> = new ModelCollection(Spindle);
-	readonly state: State = new State();
-	readonly tools: ModelCollection<Tool | null> = new ModelCollection(Tool);
+	@live readonly sensors: Sensors = new Sensors();
+	@live readonly spindles: ModelCollection<Spindle | null> = new ModelCollection(Spindle);
+	@live readonly state: State = new State();
+	@live readonly tools: ModelCollection<Tool | null> = new ModelCollection(Tool);
 	readonly volumes: ModelCollection<Volume> = new ModelCollection(Volume);
 }
 

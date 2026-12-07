@@ -1,11 +1,11 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { verbose } from "../ModelObject";
 
 export class Directories extends ModelObject {
-    filaments: string = "0:/filaments/";
-    firmware: string = "0:/firmware/";
-    gCodes: string = "0:/gcodes/";
-    macros: string = "0:/macros/";
-    menu: string = "0:/menu/";
+    @verbose filaments: string = "0:/filaments/";
+    @verbose firmware: string = "0:/firmware/";
+    @verbose gCodes: string = "0:/gcodes/";
+    @verbose macros: string = "0:/macros/";
+    @verbose menu: string = "0:/menu/";
     system: string = "0:/sys/";
     web: string = "0:/www/";
 }

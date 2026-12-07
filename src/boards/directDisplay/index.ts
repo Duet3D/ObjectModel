@@ -19,7 +19,7 @@ export class DirectDisplay extends ModelObject {
         super();
         ModelObject.wrapModelProperty(this, "encoder", DirectDisplayEncoder);
     }
-    encoder: DirectDisplayEncoder | null = new DirectDisplayEncoder();
+    encoder: DirectDisplayEncoder | null = null;
     screen: DirectDisplayScreenBase = new DirectDisplayScreen(DirectDisplayController.ST7920);
 }
 

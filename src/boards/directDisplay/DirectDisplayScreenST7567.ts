@@ -1,4 +1,4 @@
-import type { IModelObject } from "../../ModelObject";
+import type { Authoritative, IModelObject } from "../../ModelObject";
 
 import DirectDisplayScreenBase from "./DirectDisplayScreen";
 import { DirectDisplayController, getDirectDisplayScreen } from ".";
@@ -10,7 +10,7 @@ export class DirectDisplayScreenST7567 extends DirectDisplayScreenBase {
     contrast: number = 30;
     resistorRatio: number = 6;
 
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }

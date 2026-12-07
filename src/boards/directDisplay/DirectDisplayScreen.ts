@@ -1,10 +1,10 @@
-import type { IModelObject } from "../../ModelObject";
+import type { Authoritative, IModelObject } from "../../ModelObject";
 
 import { getDirectDisplayScreen } from ".";
 import DirectDisplayScreenBase from "./DirectDisplayScreenBase";
 
 export class DirectDisplayScreen extends DirectDisplayScreenBase {
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }

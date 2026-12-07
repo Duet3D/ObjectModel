@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 
 export enum AnalogSensorType {
     thermistor = "thermistor",
@@ -63,7 +63,7 @@ export class AnalogSensor extends ModelObject {
 	beta: number | null = null;
 	c: number | null = null;
 	highReading: number | null = null;
-	lastReading: number | null = null;
+	@live lastReading: number | null = null;
 	lowReading: number | null = null;
 	name: string | null = null;
 	offsetAdj: number = 0;

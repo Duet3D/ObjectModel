@@ -1,4 +1,4 @@
-import type { IModelObject } from "../../ModelObject";
+import type { Authoritative, IModelObject } from "../../ModelObject";
 
 import FilamentMonitorBase, { FilamentMonitorType } from "./FilamentMonitorBase";
 import LaserFilamentMonitor from "./LaserFilamentMonitor";
@@ -6,7 +6,7 @@ import PulsedFilamentMonitor from "./PulsedFilamentMonitor";
 import RotatingMagnetFilamentMonitor from "./RotatingMagnetFilamentMonitor";
 
 export class FilamentMonitor extends FilamentMonitorBase {
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }

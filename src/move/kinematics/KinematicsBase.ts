@@ -1,4 +1,4 @@
-import ModelObject, { type IModelObject } from "../../ModelObject";
+import ModelObject, { type Authoritative, type IModelObject } from "../../ModelObject";
 import { getKinematics } from "./index";
 
 // Values are the spellings DSF reports, which are inconsistently capitalized
@@ -57,7 +57,7 @@ export abstract class KinematicsBase extends ModelObject {
         ModelObject.wrapModelProperty(this, "segmentation", MoveSegmentation);
     }
 
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             throw new Error("Kinematics must not be null");
         }

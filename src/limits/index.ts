@@ -1,34 +1,34 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { verbose } from "../ModelObject";
 
 export class Limits extends ModelObject {
-    axes: number | null = null;
-    axesPlusExtruders: number | null = null;
-    bedHeaters: number | null = null;
-    boards: number | null = null;
-    chamberHeaters: number | null = null;
-    drivers: number | null = null;
-    driversPerAxis: number | null = null;
-    extruders: number | null = null;
-    extrudersPerTool: number | null = null;
-    fans: number | null = null;
-    gpInPorts: number | null = null;
-    gpOutPorts: number | null = null;
-    heaters: number | null = null;
-    heatersPerTool: number | null = null;
-    ledStrips: number | null = null;
-    monitorsPerHeater: number | null = null;
-    portsPerHeater: number | null = null;
-    reportedAxes: number | null = null;
-    restorePoints: number | null = null;
-    sensors: number | null = null;
-    spindles: number | null = null;
-    tools: number | null = null;
-    trackedObjects: number | null = null;
-    triggers: number | null = null;
-    volumes: number | null = null;
-    workplaces: number | null = null;
-    zProbeProgramBytes: number | null = null;
-    zProbes: number | null = null;
+    @verbose axes: number | null = null;
+    @verbose axesPlusExtruders: number | null = null;
+    @verbose bedHeaters: number | null = null;
+    @verbose boards: number | null = null;
+    @verbose chamberHeaters: number | null = null;
+    @verbose drivers: number | null = null;
+    @verbose driversPerAxis: number | null = null;
+    @verbose extruders: number | null = null;
+    @verbose extrudersPerTool: number | null = null;
+    @verbose fans: number | null = null;
+    @verbose gpInPorts: number | null = null;
+    @verbose gpOutPorts: number | null = null;
+    @verbose heaters: number | null = null;
+    @verbose heatersPerTool: number | null = null;
+    @verbose ledStrips: number | null = null;
+    @verbose monitorsPerHeater: number | null = null;
+    @verbose portsPerHeater: number | null = null;
+    @verbose reportedAxes: number | null = null;
+    @verbose restorePoints: number | null = null;
+    @verbose sensors: number | null = null;
+    @verbose spindles: number | null = null;
+    @verbose tools: number | null = null;
+    @verbose trackedObjects: number | null = null;
+    @verbose triggers: number | null = null;
+    @verbose volumes: number | null = null;
+    @verbose workplaces: number | null = null;
+    @verbose zProbeProgramBytes: number | null = null;
+    @verbose zProbes: number | null = null;
 }
 
 export default Limits

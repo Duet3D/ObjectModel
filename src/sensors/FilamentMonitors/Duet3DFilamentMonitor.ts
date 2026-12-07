@@ -1,12 +1,13 @@
+import { live } from "../../ModelObject";
 import { FilamentMonitorBase, FilamentMonitorType } from "./FilamentMonitorBase";
 
 export class Duet3DFilamentMonitor extends FilamentMonitorBase {
-    avgPercentage: number | null = null;
-    lastPercentage: number | null = null;
-    maxPercentage: number | null = null;
-    minPercentage: number | null = null;
-    position: number = 0;
-    totalExtrusion: number = 0;
+    @live avgPercentage: number | null = null;
+    @live lastPercentage: number | null = null;
+    @live maxPercentage: number | null = null;
+    @live minPercentage: number | null = null;
+    @live position: number = 0;
+    @live totalExtrusion: number = 0;
 
     constructor(type: FilamentMonitorType = FilamentMonitorType.unknown) {
         super(type);

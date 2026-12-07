@@ -1,18 +1,112 @@
 import { ModelCollection } from "./index";
 
 /**
+ * Fields an object model query asked for, see {@link Authoritative}
+ */
+export interface QueryScope {
+    /**
+     * Whether only live fields were queried (rr_model flag f)
+     */
+    live: boolean;
+
+    /**
+     * Whether fields flagged as verbose were included (rr_model flag v)
+     */
+    verbose: boolean;
+
+    /**
+     * Whether fields flagged as obsolete were included (rr_model flag o)
+     */
+    obsolete: boolean;
+}
+
+/**
+ * How complete the data passed to an update is. False marks a patch that leaves missing properties alone. Anything else
+ * marks a complete snapshot of everything the query asked for, so that properties in its scope that are missing from it
+ * are known to be null; true stands for a query of all fields, verbose and obsolete ones included
+ */
+export type Authoritative = boolean | QueryScope;
+
+/**
  * Interface for updating model objects using JSON data
  */
 export interface IModelObject {
     /**
      * Update this instance from the given data
      * @param jsonElement JSON data to upgrade this instance from
-     * @param authoritative Whether the given data is a complete snapshot of this instance and everything below it,
-     * so that properties missing from it are known to be null. Set this only for responses that were not filtered
-     * by the sender, i.e. full object model key queries but never live/patch updates
+     * @param authoritative Whether and for which fields the given data is a complete snapshot of this instance and
+     * everything below it, see {@link Authoritative}
      * @returns Updated instance (may not equal the original instance)
      */
-    update(jsonElement: any, authoritative?: boolean): IModelObject | null;
+    update(jsonElement: any, authoritative?: Authoritative): IModelObject | null;
+}
+
+/**
+ * Flags of an object model field matching the RRF object model table entry flags
+ */
+const enum FieldFlags {
+    live = 1,
+    verbose = 2,
+    obsolete = 4
+}
+
+/**
+ * Flags of the annotated fields, per model object class
+ */
+const fieldFlags = new WeakMap<Function, Map<string, number>>();
+
+/**
+ * Create a field decorator recording the given flag for the decorated field
+ * @param flag Flag to record
+ * @returns Field decorator
+ */
+function flagDecorator(flag: FieldFlags): (value: undefined, context: ClassFieldDecoratorContext) => void {
+    return function (_value: undefined, context: ClassFieldDecoratorContext): void {
+        const name = String(context.name);
+        context.addInitializer(function (this: unknown) {
+            const modelClass = (this as object).constructor;
+            let flags = fieldFlags.get(modelClass);
+            if (flags === undefined) {
+                flags = new Map<string, number>();
+                fieldFlags.set(modelClass, flags);
+            }
+            flags.set(name, (flags.get(name) ?? 0) | flag);
+        });
+    };
+}
+
+/**
+ * Marks a field that RRF reports in live queries (entry flag live or liveNotPanelDue)
+ */
+export const live = flagDecorator(FieldFlags.live);
+
+/**
+ * Marks a field that RRF reports only when verbose fields are requested (entry flag verbose)
+ */
+export const verbose = flagDecorator(FieldFlags.verbose);
+
+/**
+ * Marks a field that RRF reports only when obsolete fields are requested (entry flag obsolete)
+ */
+export const obsolete = flagDecorator(FieldFlags.obsolete);
+
+/**
+ * Check if a query of the given scope reports the given field
+ * @param instance Instance the field belongs to
+ * @param key Name of the field
+ * @param authoritative Scope of the query
+ */
+function isReported(instance: object, key: string, authoritative: Authoritative): boolean {
+    if (authoritative === true) {
+        return true;
+    }
+    if (!authoritative) {
+        return false;
+    }
+    const flags = fieldFlags.get(instance.constructor)?.get(key) ?? 0;
+    return (!authoritative.live || (flags & FieldFlags.live) !== 0)
+        && (authoritative.verbose || (flags & FieldFlags.verbose) === 0)
+        && (authoritative.obsolete || (flags & FieldFlags.obsolete) === 0);
 }
 
 /**
@@ -69,17 +163,18 @@ export abstract class ModelObject implements IModelObject {
     /**
      * Update this instance from the given data
      * @param jsonElement JSON data to upgrade this instance from
-     * @param authoritative Whether the given data is a complete snapshot of this instance and everything below it
+     * @param authoritative Whether and for which fields the given data is a complete snapshot of this instance and
+     * everything below it, see {@link Authoritative}
      * @returns Updated instance (may not equal the original instance)
      */
-    public update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    public update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }
 
-        if (authoritative && (this.constructor as typeof ModelObject).resetsMissingProperties) {
+        if (authoritative && jsonElement instanceof Object && (this.constructor as typeof ModelObject).resetsMissingProperties) {
             for (const key of getNullableProperties(this)) {
-                if (!(key in jsonElement)) {
+                if (!(key in jsonElement) && isReported(this, key, authoritative)) {
                     this[key as keyof this] = null as any;
                 }
             }
@@ -136,8 +231,9 @@ export abstract class ModelObject implements IModelObject {
                 } else if (prop instanceof Set) {
                     if (value instanceof Array || value instanceof Set) {
                         // Remove deleted items
+                        const newItems = new Set(value);
                         for (let item of new Set(prop)) {
-                            if (!prop.has(item)) {
+                            if (!newItems.has(item)) {
                                 prop.delete(item);
                             }
                         }

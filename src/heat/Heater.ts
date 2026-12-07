@@ -1,6 +1,6 @@
 import ModelCollection from "../ModelCollection";
 import HeaterModel from "./HeaterModel";
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 import HeaterMonitor from "./HeaterMonitor";
 
 export enum HeaterState {
@@ -13,11 +13,11 @@ export enum HeaterState {
 }
 
 export class Heater extends ModelObject {
-    active: number = 0;
-    avgPwm: number = 0;
-    current: number = -273.15;
-    extrPwmBoost: number | null = null;
-    extrTempBoost: number | null = null;
+    @live active: number = 0;
+    @live avgPwm: number = 0;
+    @live current: number = -273.15;
+    @live extrPwmBoost: number | null = null;
+    @live extrTempBoost: number | null = null;
     max: number = 285;
     maxBadReadings: number = 3;
     maxHeatingFaultTime: number = 5;
@@ -26,8 +26,8 @@ export class Heater extends ModelObject {
     readonly model: HeaterModel = new HeaterModel();
     readonly monitors: ModelCollection<HeaterMonitor> = new ModelCollection(HeaterMonitor);
     sensor: number = -1;
-    standby: number = 0;
-    state: HeaterState = HeaterState.off;
+    @live standby: number = 0;
+    @live state: HeaterState = HeaterState.off;
 }
 
 export default Heater

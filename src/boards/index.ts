@@ -1,5 +1,5 @@
 import ModelCollection from "../ModelCollection";
-import ModelObject from "../ModelObject";
+import ModelObject, { live, verbose } from "../ModelObject";
 
 import DirectDisplay from "./directDisplay";
 import Driver from "./Driver";
@@ -23,7 +23,7 @@ export class InductiveSensor extends ModelObject {
 }
 
 export class MinMaxCurrent extends ModelObject {
-    current: number = 0;
+    @live current: number = 0;
     min: number = 0;
     max: number = 0;
 }
@@ -38,18 +38,18 @@ export class Board extends ModelObject {
     }
 
     canAddress: number | null = null;
-    drivers: ModelCollection<Driver> | null = null;
+    @live drivers: ModelCollection<Driver> | null = null;
     firmwareDate: string = "";
     firmwareFileName: string = "";
     firmwareVersion: string = "";
-    freeRam: number | null = null;
+    @live freeRam: number | null = null;
     maxMotors: number = 0;
-    mcuTemp: MinMaxCurrent | null = null;
+    @live mcuTemp: MinMaxCurrent | null = null;
     name: string = "";
     shortName: string = "";
-    uniqueId: string | null = null;
-    v12: MinMaxCurrent | null = null;
-    vIn: MinMaxCurrent | null = null;
+    @verbose uniqueId: string | null = null;
+    @live v12: MinMaxCurrent | null = null;
+    @live vIn: MinMaxCurrent | null = null;
 }
 
 export class MainBoard extends Board {
@@ -60,11 +60,11 @@ export class MainBoard extends Board {
 
     directDisplay: DirectDisplay | null = null;
     firmwareName: string = "";
-    iapFileNameSBC: string | null = null;
-    iapFileNameSD: string | null = null;
-    maxHeaters: number = 0;
-    supportsDirectDisplay: boolean = false;
-    wifiFirmwareFileName: string | null = null;
+    @verbose iapFileNameSBC: string | null = null;
+    @verbose iapFileNameSD: string | null = null;
+    @verbose maxHeaters: number = 0;
+    @verbose supportsDirectDisplay: boolean = false;
+    @verbose wifiFirmwareFileName: string | null = null;
 }
 
 export class ExpansionBoard extends Board {

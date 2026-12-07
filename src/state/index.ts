@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live, obsolete, verbose } from "../ModelObject";
 import ModelCollection from "../ModelCollection";
 import MessageBox from "./MessageBox";
 import RestorePoint from "./RestorePoint";
@@ -11,7 +11,7 @@ export class BeepRequest extends ModelObject {
 
 export class GpOutputPort extends ModelObject {
     freq: number = 0;
-    pwm: number = 0;
+    @live pwm: number = 0;
 }
 
 export enum LogLevel {
@@ -43,37 +43,37 @@ export class State extends ModelObject {
     atxPower: boolean | null = null;
     atxPowerPort: string | null = null;
     beep: BeepRequest | null = null;
-    currentTool: number = -1;
+    @live currentTool: number = -1;
     deferredPowerDown: boolean | null = null;
     displayMessage: string = "";
-    readonly gpOut: ModelCollection<GpOutputPort | null> = new ModelCollection(GpOutputPort);
-    laserPwm: number | null = null;
+    @live readonly gpOut: ModelCollection<GpOutputPort | null> = new ModelCollection(GpOutputPort);
+    @live laserPwm: number | null = null;
     logFile: string | null = null;
     logLevel: LogLevel = LogLevel.off;
     messageBox: MessageBox | null = null;
     machineMode: MachineMode = MachineMode.fff;
     macroRestarted: boolean = false;
-    msUpTime: number = 0;
+    @live msUpTime: number = 0;
     /**
      * @deprecated use move.motionSystems[].nextTool instead
      */
-    nextTool: number = -1;
+    @obsolete nextTool: number = -1;
     pluginsStarted: boolean = false;
-    powerFailScript: string = "";
+    powerFailScript: string | null = null;
     /**
      * @deprecated use move.motionSystems[].previousTool instead
      */
-    previousTool: number = -1;
+    @obsolete previousTool: number = -1;
     /**
      * @deprecated use move.motionSystems[].restorePoints instead
      */
-    readonly restorePoints: ModelCollection<RestorePoint> = new ModelCollection(RestorePoint);
+    @obsolete readonly restorePoints: ModelCollection<RestorePoint> = new ModelCollection(RestorePoint);
     startupError: StartupError | null = null;
-    status: MachineStatus = MachineStatus.starting;
+    @live status: MachineStatus = MachineStatus.starting;
     thisActive: boolean | null = null;
-    thisInput: number | null = null;
-    time: string | null = null;
-    upTime: number = 0;
+    @verbose thisInput: number | null = null;
+    @live time: string | null = null;
+    @live upTime: number = 0;
 }
 
 export default State

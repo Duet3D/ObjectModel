@@ -1,5 +1,6 @@
 import ObjectModel, { Heater, initCollection } from "../src";
-import { initObject } from "../src/ModelObject";
+import ModelDictionary from "../src/ModelDictionary";
+import ModelObject, { type IModelObject, initObject, live, obsolete, verbose } from "../src/ModelObject";
 import Board, { BoardState, ExpansionBoard, MainBoard } from "../src/boards";
 import Plugin, { PluginManifest, SbcPermission } from "../src/plugins";
 import Move, { Axis, CoreKinematics, DeltaKinematics, DriverId, Extruder, KinematicsName, parseKinematicsName } from "../src/move";
@@ -300,6 +301,123 @@ test("authoritativeAppliesToCollectionItems", () => {
     // Not nullable, so an authoritative payload must leave it alone rather than break its type
     expect(model.move.extruders[0].filament).toBe("PLA");
     expect(model.move.extruders[0].factor).toBe(1.5);
+});
+
+test("authoritativeKeyScopeKeepsVerboseFields", () => {
+    const model = new ObjectModel();
+    model.update({ boards: [{ iapFileNameSD: "Duet3_SDiap32_Mini5plus.bin", uniqueId: "foo", wifiFirmwareFileName: "DuetWiFiServer.bin", freeRam: 1234 }], limits: { axes: 10 } }, true);
+
+    // Same keys queried again without the verbose flag
+    model.update({ boards: [{ firmwareVersion: "3.7.1" }], limits: {} }, { live: false, verbose: false, obsolete: false });
+    const mainBoard = model.boards[0] as MainBoard;
+    expect(mainBoard.iapFileNameSD).toBe("Duet3_SDiap32_Mini5plus.bin");
+    expect(mainBoard.uniqueId).toBe("foo");
+    expect(mainBoard.wifiFirmwareFileName).toBe("DuetWiFiServer.bin");
+    expect(model.limits.axes).toBe(10);
+    expect(mainBoard.freeRam).toBeNull();
+
+    // A verbose query that lacks them means they are null now
+    model.update({ boards: [{ firmwareVersion: "3.7.1" }] }, { live: false, verbose: true, obsolete: false });
+    expect(mainBoard.wifiFirmwareFileName).toBeNull();
+});
+
+test("authoritativeLiveScopeResetsLiveFieldsOnly", () => {
+    const model = new ObjectModel();
+    model.update({ job: { duration: 42, lastFileName: "foo.g" } }, true);
+
+    model.update({ job: {} }, { live: true, verbose: false, obsolete: false });
+    expect(model.job.duration).toBeNull();
+    expect(model.job.lastFileName).toBe("foo.g");
+});
+
+class ScopeTest extends ModelObject {
+    @live current: number | null = null;
+    @verbose detail: string | null = null;
+    @obsolete old: number | null = null;
+    plain: number | null = null;
+}
+
+class ScopeTestChild extends ScopeTest { }
+
+test("authoritativeScopeCombinations", () => {
+    const fill = { current: 1, detail: "foo", old: 2, plain: 3 };
+    for (const instance of [new ScopeTest(), new ScopeTestChild()]) {
+        instance.update(fill);
+        instance.update({}, { live: false, verbose: false, obsolete: false });
+        expect([instance.current, instance.detail, instance.old, instance.plain]).toEqual([null, "foo", 2, null]);
+
+        instance.update(fill);
+        instance.update({}, { live: true, verbose: false, obsolete: true });
+        expect([instance.current, instance.detail, instance.old, instance.plain]).toEqual([null, "foo", 2, 3]);
+
+        instance.update(fill);
+        instance.update({}, { live: false, verbose: true, obsolete: true });
+        expect([instance.current, instance.detail, instance.old, instance.plain]).toEqual([null, null, null, null]);
+    }
+});
+
+test("nullableFieldsDefaultToNull", () => {
+    const model = new ObjectModel();
+    model.update({ sensors: { filamentMonitors: [{ type: "laser" }] }, job: { file: {} } });
+    expect((model.sensors.filamentMonitors[0] as LaserFilamentMonitor).calibrated).toBeNull();
+    expect(model.job.file.fileName).toBeNull();
+    expect(model.state.powerFailScript).toBeNull();
+});
+
+test("authoritativeRemovesMissingDictionaryKeys", () => {
+    const model = new ObjectModel();
+    model.update({ global: { a: 1, b: 2 } });
+
+    model.update({ global: { a: 1 } });
+    expect(model.global.has("b")).toBe(true);
+
+    model.update({ global: { a: 1 } }, true);
+    expect(model.global.has("b")).toBe(false);
+    expect(model.global.get("a")).toBe(1);
+
+    // Dictionary entries carry no flags, so a live query says nothing about them
+    model.update({ global: { a: 1, b: 2 } });
+    model.update({ global: { a: 1 } }, { live: true, verbose: false, obsolete: false });
+    expect(model.global.has("b")).toBe(true);
+
+    // Neither does a patch, null included as JS callers may pass it
+    model.update({ global: { a: 1 }, state: {} }, null as any);
+    expect(model.global.has("b")).toBe(true);
+});
+
+class ReplacingItem extends ModelObject {
+    value: number = 0;
+
+    override update(jsonElement: any): IModelObject | null {
+        const item = new ReplacingItem();
+        item.value = jsonElement.value;
+        return item;
+    }
+}
+
+test("dictionaryKeepsReplacedItems", () => {
+    const dictionary = new ModelDictionary(true, ReplacingItem);
+    dictionary.update({ a: { value: 1 } });
+    dictionary.update({ a: { value: 2 } });
+    expect(dictionary.get("a")).toBeInstanceOf(ReplacingItem);
+    expect(dictionary.get("a")?.value).toBe(2);
+});
+
+test("nullableItemsAndDefaults", () => {
+    const model = new ObjectModel();
+    model.update({ ledStrips: [null, { pin: "led" }], boards: [{ directDisplay: { screen: {} } }] });
+    expect(model.ledStrips[0]).toBeNull();
+    expect(model.ledStrips[1]?.pin).toBe("led");
+    expect((model.boards[0] as MainBoard).directDisplay?.encoder).toBeNull();
+});
+
+test("setsShrink", () => {
+    const model = new ObjectModel();
+    model.update({ network: { interfaces: [{ activeProtocols: ["http", "ftp"] }] } });
+    expect(model.network.interfaces[0].activeProtocols.size).toBe(2);
+
+    model.update({ network: { interfaces: [{ activeProtocols: ["http"] }] } });
+    expect(Array.from(model.network.interfaces[0].activeProtocols)).toEqual(["http"]);
 });
 
 test("boardTypes", () => {

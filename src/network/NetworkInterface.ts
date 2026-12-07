@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { verbose } from "../ModelObject";
 import ModelSet from "../ModelSet";
 
 export enum NetworkProtocol {
@@ -44,7 +44,7 @@ export class NetworkInterface extends ModelObject {
     ssid: string | null = null;
 	state: NetworkInterfaceState | null = null;
     subnet: string | null = null;
-    type: NetworkInterfaceType = NetworkInterfaceType.wifi;
+    @verbose type: NetworkInterfaceType = NetworkInterfaceType.wifi;
     wifiCountry: string | null = null;
 }
 

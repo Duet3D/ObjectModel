@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 import ModelCollection from "../ModelCollection";
 import DriverId from "./DriverId";
 import DriverState from "./DriverState";
@@ -53,7 +53,7 @@ export class Axis extends ModelObject {
     homed: boolean = false;
     jerk: number = 15;
     letter: AxisLetter = AxisLetter.none;
-    machinePosition: number | null = null;
+    @live machinePosition: number | null = null;
     max: number = 200;
     maxProbed: boolean = false;
     readonly microstepping: Microstepping = new Microstepping();
@@ -65,10 +65,10 @@ export class Axis extends ModelObject {
     printingJerk: number = 15;
     reducedAcceleration: number = 0;
     speed: number = 100;
-    state: DriverState = DriverState.disabled;
+    @live state: DriverState = DriverState.disabled;
     stepsPerMm: number = 80;
-    stepPos: number = 0;
-    userPosition: number | null = null;
+    @live stepPos: number = 0;
+    @live userPosition: number | null = null;
     visible: boolean = true;
     workplaceOffsets: Array<number> = new Array<number>();
 }

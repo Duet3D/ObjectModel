@@ -1,5 +1,5 @@
 import ModelCollection from "../ModelCollection";
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 
 export class BuildObject extends ModelObject {
     cancelled: boolean = false;
@@ -9,7 +9,7 @@ export class BuildObject extends ModelObject {
 }
 
 export class Build extends ModelObject {
-    currentObject: number = -1;
+    @live currentObject: number = -1;
     m486Names: boolean = false;
     m486Numbers: boolean = false;
     readonly objects: ModelCollection<BuildObject> = new ModelCollection(BuildObject);

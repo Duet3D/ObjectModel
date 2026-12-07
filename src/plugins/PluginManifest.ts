@@ -1,5 +1,5 @@
 import ModelObject from "../ModelObject";
-import type { IModelObject } from "../ModelObject";
+import type { Authoritative, IModelObject } from "../ModelObject";
 import ModelSet from "../ModelSet";
 
 export enum SbcPermission {
@@ -117,7 +117,7 @@ export class PluginManifest extends ModelObject {
         return true;
     }
 
-    public override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    public override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (typeof jsonElement.data === "object") {
             for (const key in jsonElement.data) {
                 this.data.set(key, jsonElement.data[key]);

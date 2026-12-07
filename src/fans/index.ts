@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 
 export class FanThermostaticControl extends ModelObject {
     highTemperature: number | null = null;
@@ -7,14 +7,14 @@ export class FanThermostaticControl extends ModelObject {
 }
 
 export class Fan extends ModelObject {
-    actualValue: number = 0;
+    @live actualValue: number = 0;
     blip: number = 0.1;
     frequency: number = 250;
     max: number = 1;
     min: number = 0;
     name: string = "";
-    requestedValue: number = 0;
-    rpm: number = -1;
+    @live requestedValue: number = 0;
+    @live rpm: number = -1;
     tachoPpr: number = 2.0;
     readonly thermostatic: FanThermostaticControl = new FanThermostaticControl();
 }

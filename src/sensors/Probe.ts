@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live, obsolete } from "../ModelObject";
 
 export enum ProbeType {
     none = 0,
@@ -17,7 +17,7 @@ export enum ProbeType {
 }
 
 export class ProbeLoadCell extends ModelObject {
-    force: number = 0;
+    @live force: number = 0;
     gramsPerCount: number = 0;
     preload: number = 0;
     preloadWindow: Array<number> = [0, 0];
@@ -44,14 +44,14 @@ export class Probe extends ModelObject {
     /**
      * @deprecated use diveHeights[0] instead
      */
-    diveHeight: number = 5;
+    @obsolete diveHeight: number = 5;
 
     diveHeights: Array<number> = [0, 0];
     isCalibrated: boolean | null = null;
     lastStopHeight: number = 0;
-    loadCell: ProbeLoadCell | null = null;
+    @live loadCell: ProbeLoadCell | null = null;
     maxProbeCount: number = 1;
-    measuredHeight: number | null = null;
+    @live measuredHeight: number | null = null;
     offsets: Array<number> = [0, 0];
     recoveryTime: number = 0;
     scanCoefficients: Array<number> | null = null;
@@ -63,7 +63,7 @@ export class Probe extends ModelObject {
     travelSpeed: number = 6000;
     triggerHeight: number = 0.7;
     type: ProbeType = ProbeType.none;
-    value: Array<number> = [];
+    @live value: Array<number> = [];
 }
 
 export default Probe

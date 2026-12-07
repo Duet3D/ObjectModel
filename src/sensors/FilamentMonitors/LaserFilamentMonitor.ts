@@ -1,14 +1,14 @@
-import ModelObject from "../../ModelObject";
-import type { IModelObject } from "../../ModelObject";
+import ModelObject, { live } from "../../ModelObject";
+import type { Authoritative, IModelObject } from "../../ModelObject";
 import { FilamentMonitorType } from "./FilamentMonitorBase";
 import { Duet3DFilamentMonitor } from "./Duet3DFilamentMonitor";
 import { getFilamentMonitor } from "./index";
 
 export class LaserFilamentMonitorCalibrated extends ModelObject {
-    percentMax: number = 0;
-    percentMin: number = 0;
-    sensitivity: number = 0;
-    totalDistance: number = 0;
+    @live percentMax: number = 0;
+    @live percentMin: number = 0;
+    @live sensitivity: number = 0;
+    @live totalDistance: number = 0;
 }
 
 export class LaserFilamentMonitorConfigured extends ModelObject {
@@ -25,10 +25,10 @@ export class LaserFilamentMonitor extends Duet3DFilamentMonitor {
         ModelObject.wrapModelProperty(this, "calibrated", LaserFilamentMonitorCalibrated);
     }
 
-    calibrated: LaserFilamentMonitorCalibrated | null = new LaserFilamentMonitorCalibrated();
+    @live calibrated: LaserFilamentMonitorCalibrated | null = null;
     readonly configured: LaserFilamentMonitorConfigured = new LaserFilamentMonitorConfigured();
 
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }

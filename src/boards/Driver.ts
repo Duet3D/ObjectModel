@@ -1,18 +1,18 @@
-import { ModelObject } from "..";
+import { ModelObject, live } from "..";
 
 export class BoardClosedLoopCurrentFraction extends ModelObject {
-    avg: number = 0;
-    max: number = 0;
+    @live avg: number = 0;
+    @live max: number = 0;
 }
 
 export class BoardClosedLoopPositionError extends ModelObject {
-    max: number = 0;
-    rms: number = 0;
+    @live max: number = 0;
+    @live rms: number = 0;
 }
 
 export class DriverClosedLoop extends ModelObject {
-    readonly currentFraction: BoardClosedLoopCurrentFraction = new BoardClosedLoopCurrentFraction();
-    readonly positionError: BoardClosedLoopPositionError = new BoardClosedLoopPositionError();
+    @live readonly currentFraction: BoardClosedLoopCurrentFraction = new BoardClosedLoopCurrentFraction();
+    @live readonly positionError: BoardClosedLoopPositionError = new BoardClosedLoopPositionError();
 }
 
 export enum DriverMode {
@@ -37,7 +37,7 @@ export default class Driver extends ModelObject {
         ModelObject.wrapModelProperty(this, "config", DriverConfig);
     }
 
-    closedLoop: DriverClosedLoop | null = null;
-    config: DriverConfig | null = null;
-    status: number = 0;
+    @live closedLoop: DriverClosedLoop | null = null;
+    config: DriverConfig = new DriverConfig();
+    @live status: number = 0;
 }

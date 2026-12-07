@@ -1,5 +1,5 @@
 import { isModelObject } from "./ModelObject";
-import type { IModelObject } from "./ModelObject";
+import type { Authoritative, IModelObject } from "./ModelObject";
 
 /**
  * Internal interface for the model collection class
@@ -77,7 +77,7 @@ export class ModelCollection<T extends IModelObject | null> extends Array<T> imp
      * @param authoritative Whether the given data is a complete snapshot of the items and everything below them
      * @returns Updated instance
      */
-    update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             return null;
         }

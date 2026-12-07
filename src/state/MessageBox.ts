@@ -1,5 +1,5 @@
 import ModelObject from "../ModelObject";
-import type { IModelObject } from "../ModelObject";
+import type { Authoritative, IModelObject } from "../ModelObject";
 
 export enum MessageBoxMode {
     noButtons,
@@ -25,7 +25,7 @@ export class MessageBox extends ModelObject {
     timeout: number = 0;
     title: string = "";
 
-    override update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    override update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement instanceof Object && (typeof jsonElement.default === "number" || typeof jsonElement.default === "string")) {
             this.default = jsonElement.default;
         }

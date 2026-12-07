@@ -1,5 +1,5 @@
 import ModelCollection from "../ModelCollection";
-import ModelObject from "../ModelObject";
+import ModelObject, { live, obsolete } from "../ModelObject";
 import Build from "./Build";
 import GCodeFileInfo from "./GCodeFileInfo";
 
@@ -8,7 +8,7 @@ export class Layer extends ModelObject {
     /**
      * @deprecated use filamentUsage instead
      */
-    filament: Array<number> = new Array<number>();
+    @obsolete filament: Array<number> = new Array<number>();
     filamentUsage: number = 0;
     fractionPrinted: number = 0;
     height: number = 0;
@@ -16,10 +16,10 @@ export class Layer extends ModelObject {
 }
 
 export class TimesLeft extends ModelObject {
-    filament: number | null = null;
-    file: number | null = null;
-    slicer: number | null = null;
-    toPause: number | null = null;
+    @live filament: number | null = null;
+    @live file: number | null = null;
+    @live slicer: number | null = null;
+    @live toPause: number | null = null;
 }
 
 export class Job extends ModelObject {
@@ -28,23 +28,23 @@ export class Job extends ModelObject {
         ModelObject.wrapModelProperty(this, "build", Build);
     }
 
-    build: Build | null = null;
-    duration: number | null = null;
+    @live build: Build | null = null;
+    @live duration: number | null = null;
     readonly file: GCodeFileInfo = new GCodeFileInfo();
-    filePosition: number | bigint | null = null;
+    @live filePosition: number | bigint | null = null;
     lastDuration: number | null = null;
     lastFileName: string | null = null;
     lastFileAborted: boolean = false;
     lastFileCancelled: boolean = false;
     lastFileSimulated: boolean = false;
     lastWarmUpDuration: number | null = null;
-    layer: number | null = null;
+    @live layer: number | null = null;
     readonly layers: ModelCollection<Layer> = new ModelCollection(Layer);
-    layerTime: number | null = null;
-    pauseDuration: number | null = null;
-    rawExtrusion: number | null = null;
-    readonly timesLeft: TimesLeft = new TimesLeft();
-    warmUpDuration: number | null = null;
+    @live layerTime: number | null = null;
+    @live pauseDuration: number | null = null;
+    @live rawExtrusion: number | null = null;
+    @live readonly timesLeft: TimesLeft = new TimesLeft();
+    @live warmUpDuration: number | null = null;
 }
 
 export default Job

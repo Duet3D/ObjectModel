@@ -1,4 +1,4 @@
-import ModelObject from "../../ModelObject";
+import ModelObject, { live, obsolete } from "../../ModelObject";
 
 export enum FilamentMonitorStatus {
     noMonitor = "noMonitor",
@@ -28,11 +28,11 @@ export class FilamentMonitorBase extends ModelObject {
     /**
      * @deprecated use enableMode instead
      */
-    enabled: boolean = false;
+    @obsolete enabled: boolean = false;
 
     enableMode: FilamentMonitorEnableMode = FilamentMonitorEnableMode.disabled;
-    filamentPresent: boolean | null = null;
-    status: FilamentMonitorStatus = FilamentMonitorStatus.noDataReceived;
+    @live filamentPresent: boolean | null = null;
+    @live status: FilamentMonitorStatus = FilamentMonitorStatus.noDataReceived;
     type: FilamentMonitorType;
 
     constructor(type: FilamentMonitorType = FilamentMonitorType.unknown) {

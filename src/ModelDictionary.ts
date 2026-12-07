@@ -1,5 +1,5 @@
 import { isModelObject } from "./ModelObject";
-import type { IModelObject } from "./ModelObject";
+import type { Authoritative, IModelObject } from "./ModelObject";
 
 /**
  * Internal wrapper interface for the model dictionary class
@@ -32,7 +32,7 @@ export class ModelDictionary<T> extends Map<string, T | null> implements IModelO
      * @param value Value to set
      * @param authoritative Whether the given value is a complete snapshot of the item and everything below it
      */
-    override set(key: string, value: T | null, authoritative: boolean = false): this {
+    override set(key: string, value: T | null, authoritative: Authoritative = false): this {
         const that = this as any as IModelDictionary;
 
         if (value === null) {
@@ -55,7 +55,7 @@ export class ModelDictionary<T> extends Map<string, T | null> implements IModelO
         } else if (isModelObject(currentItem)) {
             const newItem = currentItem.update(value, authoritative);
             if (currentItem !== newItem) {
-                return super.set(key, value);
+                return super.set(key, newItem as T | null);
             }
             return this;
         }
@@ -65,18 +65,24 @@ export class ModelDictionary<T> extends Map<string, T | null> implements IModelO
     /**
      * Update this instance from the given data
      * @param jsonElement JSON data to upgrade this instance from
-     * @param authoritative Whether the given data is a complete snapshot of the items and everything below them
+     * @param authoritative Whether the given data is a complete snapshot of the items and everything below them, in which
+     * case keys missing from it are removed. Dictionary entries carry no flags, so a live query never removes any
      * @returns Updated instance
      */
-    update(jsonElement: any, authoritative: boolean = false): IModelObject | null {
+    update(jsonElement: any, authoritative: Authoritative = false): IModelObject | null {
         if (jsonElement === null) {
             this.clear();
-        } else if (jsonElement instanceof Map) {
-            for (const [key, value] of jsonElement.entries()) {
-                this.set(key, value as T | null, authoritative);
-            }
         } else {
-            for (const [key, value] of Object.entries(jsonElement)) {
+            const entries: Array<[string, any]> = (jsonElement instanceof Map) ? Array.from(jsonElement.entries()) : Object.entries(jsonElement);
+            if (authoritative === true || (authoritative instanceof Object && !authoritative.live)) {
+                const keys = new Set(entries.map(([key]) => key));
+                for (const key of Array.from(this.keys())) {
+                    if (!keys.has(key)) {
+                        this.delete(key);
+                    }
+                }
+            }
+            for (const [key, value] of entries) {
                 this.set(key, value as T | null, authoritative);
             }
         }

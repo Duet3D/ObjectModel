@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { verbose } from "../ModelObject";
 
 export class Volume extends ModelObject {
     capacity: number | bigint | null = null;
@@ -7,7 +7,7 @@ export class Volume extends ModelObject {
     name: string | null = null;
     openFiles: boolean | null = null;
     partitionSize: number | bigint | null = null;
-    path: string | null = null;
+    @verbose path: string | null = null;
     speed: number | null = null;
 }
 

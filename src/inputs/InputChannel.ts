@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 import Compatibility from "./Compatibility";
 
 export enum DistanceUnit {
@@ -16,22 +16,22 @@ export enum InputChannelState {
 }
 
 export class InputChannel extends ModelObject {
-    active: boolean = true;
+    @live active: boolean = true;
     axesRelative: boolean = false;
     compatibility: Compatibility = Compatibility.RepRapFirmware;
-    currentFile: string | null = null;
+    @live currentFile: string | null = null;
     distanceUnit: DistanceUnit = DistanceUnit.mm;
     drivesRelative: boolean = true;
-    feedRate: number = 50;
-    inMacro: boolean = false;
+    @live feedRate: number = 50;
+    @live inMacro: boolean = false;
     inverseTimeMode: boolean = false;
     macroRestartable: boolean = false;
-    motionSystem: number = 0;
+    @live motionSystem: number = 0;
     name: string = "";
     selectedPlane: number = 0;
     stackDepth: number = 0;
-    state: InputChannelState = InputChannelState.unused;
-    lineNumber: number | bigint = 0;
+    @live state: InputChannelState = InputChannelState.unused;
+    @live lineNumber: number | bigint = 0;
     volumetric: boolean = false;
 }
 

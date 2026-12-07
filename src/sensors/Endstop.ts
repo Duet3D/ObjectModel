@@ -1,4 +1,4 @@
-import ModelObject from "../ModelObject";
+import ModelObject, { live } from "../ModelObject";
 
 export enum EndstopType {
     InputPin = "inputPin",
@@ -12,7 +12,7 @@ export enum EndstopType {
 export class Endstop extends ModelObject {
     highEnd: boolean = false;
     probe: number | null = null;
-    triggered: boolean = false;
+    @live triggered: boolean = false;
     type: EndstopType = EndstopType.unknown;
 }
 
