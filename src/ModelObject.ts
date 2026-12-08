@@ -85,8 +85,9 @@ export abstract class ModelObject implements IModelObject {
                 } else if (prop instanceof Set) {
                     if (value instanceof Array || value instanceof Set) {
                         // Remove deleted items
+                        const newItems = new Set(value);
                         for (let item of new Set(prop)) {
-                            if (!prop.has(item)) {
+                            if (!newItems.has(item)) {
                                 prop.delete(item);
                             }
                         }

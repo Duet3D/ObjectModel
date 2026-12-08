@@ -53,7 +53,7 @@ export class ModelDictionary<T> extends Map<string, T | null> implements IModelO
         } else if (isModelObject(currentItem)) {
             const newItem = currentItem.update(value);
             if (currentItem !== newItem) {
-                return super.set(key, value);
+                return super.set(key, newItem as T | null);
             }
             return this;
         }
