@@ -2,6 +2,7 @@ import ObjectModel, { Heater, initCollection } from "../src";
 import ModelDictionary from "../src/ModelDictionary";
 import ModelObject, { type IModelObject, initObject, live, obsolete, verbose } from "../src/ModelObject";
 import Board, { BoardState, ExpansionBoard, MainBoard } from "../src/boards";
+import { FanMonitor } from "../src/fans";
 import Plugin, { PluginManifest, SbcPermission } from "../src/plugins";
 import Move, { Axis, CoreKinematics, DeltaKinematics, DriverId, Extruder, KinematicsName, parseKinematicsName } from "../src/move";
 import { MachineStatus, MessageBox } from "../src/state";
@@ -409,6 +410,20 @@ test("nullableItemsAndDefaults", () => {
     expect(model.ledStrips[0]).toBeNull();
     expect(model.ledStrips[1]?.pin).toBe("led");
     expect((model.boards[0] as MainBoard).directDisplay?.encoder).toBeNull();
+});
+
+test("fanMonitor", () => {
+    const model = new ObjectModel();
+    model.update({ fans: [{ rpm: 1200 }] });
+    expect(model.fans[0]?.monitor).toBeNull();
+
+    model.update({ fans: [{ monitor: { max: 0, min: 800, spinUpTime: 2 } }] });
+    expect(model.fans[0]?.monitor).toBeInstanceOf(FanMonitor);
+    expect(model.fans[0]?.monitor?.min).toBe(800);
+    expect(model.fans[0]?.monitor?.max).toBe(0);
+
+    model.update({ fans: [{ monitor: null }] });
+    expect(model.fans[0]?.monitor).toBeNull();
 });
 
 test("setsShrink", () => {
