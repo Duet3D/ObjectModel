@@ -1,5 +1,5 @@
 import ModelCollection from "../ModelCollection";
-import ModelObject, { live, verbose } from "../ModelObject";
+import ModelObject, { live, obsolete, verbose } from "../ModelObject";
 
 import DirectDisplay from "./directDisplay";
 import Driver from "./Driver";
@@ -62,7 +62,8 @@ export class MainBoard extends Board {
     firmwareName: string = "";
     @verbose iapFileNameSBC: string | null = null;
     @verbose iapFileNameSD: string | null = null;
-    @verbose maxHeaters: number = 0;
+    /** @deprecated use limits.heaters instead */
+    @verbose @obsolete maxHeaters: number = 0;
     @verbose supportsDirectDisplay: boolean = false;
     @verbose wifiFirmwareFileName: string | null = null;
 }
