@@ -22,7 +22,7 @@ export class MotionSystem extends ModelObject {
     previousTool: number = -1;
     printingAcceleration: number = 10000;
     readonly restorePoints: ModelCollection<RestorePoint> = new ModelCollection(RestorePoint);
-    @live readonly rotation: MoveRotation = new MoveRotation();
+    readonly rotation: MoveRotation = new MoveRotation();
     speedFactor: number = 1;
     travelAcceleration: number = 10000;
     @live userPosition: Array<number> = [];

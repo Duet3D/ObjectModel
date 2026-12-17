@@ -34,8 +34,8 @@ export class MoveQueueItem extends ModelObject {
 }
 
 export class MoveRotation extends ModelObject {
-    @live angle: number = 0;
-    @live centre: Array<number> = [0, 0];
+    angle: number = 0;
+    centre: Array<number> = [0, 0];
 }
 
 export class Move extends ModelObject {
